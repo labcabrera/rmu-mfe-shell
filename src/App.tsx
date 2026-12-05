@@ -49,6 +49,7 @@ const lazyRemote = (name: string, load: () => Promise<{ default: React.Component
 const RemoteCoreApp = lazyRemote('core', () => import('core/CoreApp'));
 const RemoteStrategicApp = lazyRemote('strategic', () => import('strategic/StrategicApp'));
 const RemoteTacticalApp = lazyRemote('tactical', () => import('tactical/TacticalApp'));
+const RemoteTacticalBoardApp = lazyRemote('tacticalBoard', () => import('tacticalBoard/TacticalBoardApp'));
 const RemoteNpcsApp = lazyRemote('npcs', () => import('npcs/NpcsApp'));
 const RemoteItemsApp = lazyRemote('items', () => import('items/ItemsApp'));
 const RemoteSpellsApp = lazyRemote('spells', () => import('spells/SpellsApp'));
@@ -133,6 +134,16 @@ const App = () => {
                       <ProtectedRoute>
                         <RemoteBoundary name="tactical">
                           <RemoteTacticalApp />
+                        </RemoteBoundary>
+                      </ProtectedRoute>
+                    }
+                  />
+                  <Route
+                    path="/tactical-board/*"
+                    element={
+                      <ProtectedRoute>
+                        <RemoteBoundary name="tacticalBoard">
+                          <RemoteTacticalBoardApp />
                         </RemoteBoundary>
                       </ProtectedRoute>
                     }

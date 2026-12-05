@@ -95,9 +95,16 @@ export const adminSection: NavSection = {
   ],
 };
 
+/** The board of a tactical game (workspace spec 105) is a remote of its own, shown as part of the tactical section. */
+const sectionPath = (pathname: string): string => pathname.replace(/^\/tactical-board(\/|$)/, '/tactical$1');
+
 /** Section that contains `pathname`, if any. */
-export const activeSection = (pathname: string): NavSection | undefined =>
-  [...sections, wikiSection, adminSection].find((section) => pathname === section.href || pathname.startsWith(`${section.href}/`));
+export const activeSection = (pathname: string): NavSection | undefined => {
+  const path = sectionPath(pathname);
+  return [...sections, wikiSection, adminSection].find(
+    (section) => path === section.href || path.startsWith(`${section.href}/`)
+  );
+};
 
 const matches = (pathname: string, href: string): boolean => pathname === href || pathname.startsWith(`${href}/`);
 
@@ -110,7 +117,7 @@ export const isActiveLink = (pathname: string, href: string, links: NavLink[] = 
 
 // Immersive pages need the whole width (the combat board): the side navigation starts as an icon rail there,
 // whatever the screen and the stored preference, and the site footer is not shown (spec 017).
-const IMMERSIVE_ROUTES = [/^\/tactical\/combat\//];
+const IMMERSIVE_ROUTES = [/^\/tactical\/combat\//, /^\/tactical-board\//];
 
 /** Whether `pathname` is an immersive page. */
 export const isImmersiveRoute = (pathname: string): boolean => IMMERSIVE_ROUTES.some((route) => route.test(pathname));
