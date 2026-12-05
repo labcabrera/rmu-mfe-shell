@@ -30,9 +30,11 @@ const renderEnvConfig = (): string =>
 
 // A remote is located at runtime from RMU_MFE_<NAME>_PUBLIC_PATH (trailing slash, for example
 // /mfe/core/). If it cannot be loaded, the import rejects and App.tsx renders a fallback for that
-// route only.
+// route only. `name` is the container of the remote; one of several words is camelCase (tacticalBoard), and its file
+// and variable follow the repository name: tactical-board-app.js, RMU_MFE_TACTICAL_BOARD_PUBLIC_PATH.
 const runtimeRemote = (name: string): string => {
-  const key = `RMU_MFE_${name.toUpperCase()}_PUBLIC_PATH`;
+  const slug = name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+  const key = `RMU_MFE_${slug.replace(/-/g, '_').toUpperCase()}_PUBLIC_PATH`;
   return `promise new Promise((resolve, reject) => {
     const base = (window.__RMU_CONFIG__ || {})[${JSON.stringify(key)}];
     if (!base) {
@@ -40,7 +42,7 @@ const runtimeRemote = (name: string): string => {
       return;
     }
     const script = document.createElement('script');
-    script.src = base + ${JSON.stringify(`${name}-app.js`)};
+    script.src = base + ${JSON.stringify(`${slug}-app.js`)};
     script.onload = () => {
       const container = window[${JSON.stringify(name)}];
       if (!container) {
@@ -161,6 +163,7 @@ export default function (_: any, argv: any): Configuration & { devServer?: DevSe
           core: runtimeRemote('core'),
           strategic: runtimeRemote('strategic'),
           tactical: runtimeRemote('tactical'),
+          tacticalBoard: runtimeRemote('tacticalBoard'),
           npcs: runtimeRemote('npcs'),
           items: runtimeRemote('items'),
           spells: runtimeRemote('spells'),
