@@ -1,0 +1,41 @@
+@startuml c4-component
+!include <C4/C4_Component>
+
+title rmu-mfe-shell - Components
+
+System_Ext(keycloak, "Keycloak", "Identity provider of the rmu realm.")
+System_Ext(remotes, "RMU micro frontends", "core, strategic, tactical, tactical-board, npcs, items, spells and wiki.")
+System_Ext(assets, "rmu-mfe-assets", "Static images and translations.")
+System_Ext(users_api, "rmu-api-users", "Users, friendships, invites and activation codes.")
+System_Ext(apis, "Other RMU APIs", "Statistics, health, version, games and characters.")
+
+System_Boundary(shell, "rmu-mfe-shell") {
+  Component(config, "Runtime configuration", "env-config.js", "Sets window.__RMU_CONFIG__ before the bundle runs. The remotes read the same object.")
+  Component(bootstrap, "Bootstrap", "React", "Loads the translations and mounts the providers. Shows a plain failure page when the application cannot start.")
+  Component(auth, "Authentication", "react-oidc-context", "Sign-in, silent restore and renewal of the session, and the guards of the protected routes.")
+  Component(layout, "Layout and navigation", "React, MUI", "Header, side and bottom navigation, footer, theme and language.")
+  Component(routes, "Routes", "React Router", "Maps each path to a page of the shell or to a remote, loaded on demand.")
+  Component(loader, "Remote loader", "Webpack Module Federation", "Locates each remote at runtime and isolates the one that fails.")
+  Component(pages, "Pages of the shell", "React, MUI", "Home, sign-up, legal and contact pages, the profile with friends and activation codes, and the administration.")
+  Component(clients, "API clients", "TypeScript", "Calls of rmu-api-users and of the statistics, health and version of the APIs.")
+  Component(shared_lib, "Shared library", "rmu-react-shared-lib", "Theme, UI components, the HTTP client and access checks, bundled into the shell.")
+}
+
+Rel(config, bootstrap, "Read by")
+Rel(bootstrap, auth, "Mounts")
+Rel(bootstrap, layout, "Mounts")
+Rel(bootstrap, assets, "Loads translations", "HTTPS")
+Rel(auth, keycloak, "Signs in and renews", "OIDC")
+Rel(layout, routes, "Renders")
+Rel(routes, auth, "Guards protected routes with")
+Rel(routes, pages, "Routes to")
+Rel(routes, loader, "Routes to")
+Rel(loader, remotes, "Loads <name>-app.js and mounts", "Module Federation")
+Rel(pages, clients, "Reads and changes data with")
+Rel(pages, shared_lib, "Builds its screens with")
+Rel(clients, shared_lib, "Sends requests through")
+Rel(shared_lib, users_api, "Profile, friends, invites and activation codes", "REST/HTTPS")
+Rel(shared_lib, apis, "Statistics, health, version, games and characters", "REST/HTTPS")
+
+SHOW_LEGEND()
+@enduml

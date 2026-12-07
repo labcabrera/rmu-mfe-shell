@@ -20,6 +20,11 @@ declare module 'tactical/TacticalApp' {
   export default TacticalApp;
 }
 
+declare module 'tacticalBoard/TacticalBoardApp' {
+  const TacticalBoardApp: import('react').ComponentType;
+  export default TacticalBoardApp;
+}
+
 declare module 'npcs/NpcsApp' {
   const NpcsApp: import('react').ComponentType;
   export default NpcsApp;
