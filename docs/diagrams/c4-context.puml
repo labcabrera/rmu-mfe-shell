@@ -1,0 +1,26 @@
+@startuml c4-context
+!include <C4/C4_Context>
+
+title rmu-mfe-shell - System context
+
+Person(user, "Player or game master", "Uses RMU Engine in the browser.")
+Person(admin, "Administrator", "Manages users, activation codes and the state of the platform.")
+System(shell, "rmu-mfe-shell", "Host application of RMU Engine: sign-in, layout, navigation, public pages, profile and administration.")
+System_Ext(remotes, "RMU micro frontends", "core, strategic, tactical, tactical-board, npcs, items, spells and wiki.")
+System_Ext(assets, "rmu-mfe-assets", "Static images and translations.")
+System_Ext(keycloak, "Keycloak", "Identity provider of the rmu realm.")
+System_Ext(users_api, "rmu-api-users", "Users, friendships, invites and activation codes.")
+System_Ext(apis, "Other RMU APIs", "Statistics, health and version of each API; games and characters for the administration.")
+System_Ext(contact, "Contact service", "Optional endpoint that receives the contact form.")
+
+Rel(user, shell, "Opens RMU Engine in", "HTTPS")
+Rel(admin, shell, "Administers the platform in", "HTTPS")
+Rel(shell, keycloak, "Signs the user in and renews the session", "OIDC, Authorization Code with PKCE")
+Rel(shell, remotes, "Loads and mounts under its routes", "Module Federation")
+Rel(shell, assets, "Loads images and translations", "HTTPS")
+Rel(shell, users_api, "Reads and changes the profile, friends, invites and activation codes", "REST/HTTPS")
+Rel(shell, apis, "Reads statistics, health, version, games and characters", "REST/HTTPS")
+Rel(shell, contact, "Sends the contact form", "REST/HTTPS")
+
+SHOW_LEGEND()
+@enduml
