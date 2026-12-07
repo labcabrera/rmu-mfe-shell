@@ -9,7 +9,6 @@
     "start": "webpack serve --mode development",
     "start:live": "webpack serve --mode development --live-reload --hot",
     "lint": "eslint src",
-    "test": "jest --passWithNoTests",
     "prepare": "husky"
   },
   "license": "GNU GENERAL PUBLIC LICENSE V3",
