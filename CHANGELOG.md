@@ -1,3 +1,10 @@
+# [0.10.0](https://github.com/labcabrera/rmu-mfe-shell/compare/0.9.0...0.10.0) (2026-12-07)
+
+
+### Features
+
+* mount the tactical board remote under /tactical-board ([2026957](https://github.com/labcabrera/rmu-mfe-shell/commit/20269576843361b33ba310ab935e39a869ef66ae))
+
 # [0.9.0](https://github.com/labcabrera/rmu-mfe-shell/compare/0.8.2...0.9.0) (2026-11-11)
 
 
